@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JUMMAH MUBARAKH</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            background-image: url("Abstract.avif");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: top center;
+            
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        #demo {
+            margin-top: 30px;
+            font-size: 20px;
+            color: rgb(39, 183, 39);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JUMMAH MUBARAKH</h1>
+    <p>Click "Stop" to prevent chutti notification from students to execute. (You have 5 seconds)</p>
+
+    <button onclick="myStopFunction()">Stop!</button>
+    <button onclick="restartTimer()">Restart</button>
+
+    <h2 id="notification"></h2>
+
+    <script>
+        let myTimeout = setTimeout(myGreeting, 5000);
+
+        function myGreeting() {
+            document.getElementById("notification").innerHTML = "Sir Juma hai bus Chuti daidain!";
+        }
+
+        function myStopFunction() {
+            clearTimeout(myTimeout);
+            document.getElementById("notification").innerHTML = "Notification stopped by Sir.";
+        }
+
+        function restartTimer() {
+            clearTimeout(myTimeout);
+            document.getElementById("notification").innerHTML = "";
+            myTimeout = setTimeout(myGreeting, 5000);
+        }
+    </script>
+
+</body>
+
+</html>
